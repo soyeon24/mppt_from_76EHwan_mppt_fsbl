@@ -1,5 +1,5 @@
 Application/User/Core/extmem_manager.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/FSBL/Core/Src/extmem_manager.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/FSBL/Core/Src/extmem_manager.c \
  ../../../FSBL/Core/Inc/extmem_manager.h \
  ../../../FSBL/Core/Inc/stm32_extmem_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \

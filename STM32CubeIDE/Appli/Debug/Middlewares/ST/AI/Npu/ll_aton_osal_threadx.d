@@ -1,4 +1,4 @@
 Middlewares/ST/AI/Npu/ll_aton_osal_threadx.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_osal_threadx.c \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_config.h
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_config.h:
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_osal_threadx.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_config.h
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_config.h:

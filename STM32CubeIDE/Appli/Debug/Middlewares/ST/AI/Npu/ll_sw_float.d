@@ -1,7 +1,7 @@
 Middlewares/ST/AI/Npu/ll_sw_float.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_sw_float.c \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_config.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_sw.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_sw_float.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_config.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_sw.h \
  ../../../Middlewares/ST/AI/Inc/ai_datatypes_internal.h \
  ../../../Middlewares/ST/AI/Inc/ai_datatypes.h \
  ../../../Middlewares/ST/AI/Inc/ai_platform.h \
@@ -63,9 +63,9 @@ Middlewares/ST/AI/Npu/ll_sw_float.o: \
  ../../../Middlewares/ST/AI/Inc/layers_loss_softmax_crossentropy_grad.h \
  ../../../Middlewares/ST/AI/Inc/layers_in_place_accumulator.h \
  ../../../Middlewares/ST/AI/Inc/layers_relu_grad.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_util.h
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_config.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_sw.h:
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_util.h
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_config.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_sw.h:
 ../../../Middlewares/ST/AI/Inc/ai_datatypes_internal.h:
 ../../../Middlewares/ST/AI/Inc/ai_datatypes.h:
 ../../../Middlewares/ST/AI/Inc/ai_platform.h:
@@ -127,4 +127,4 @@ C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_sw.h:
 ../../../Middlewares/ST/AI/Inc/layers_loss_softmax_crossentropy_grad.h:
 ../../../Middlewares/ST/AI/Inc/layers_in_place_accumulator.h:
 ../../../Middlewares/ST/AI/Inc/layers_relu_grad.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_util.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_util.h:

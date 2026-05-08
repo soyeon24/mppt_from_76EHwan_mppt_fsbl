@@ -1,5 +1,5 @@
 Application/User/Core/secure_nsc.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/secure_nsc.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/secure_nsc.c \
  ../../../Appli/Core/Inc/main.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \
  ../../../Appli/Core/Inc/stm32n6xx_hal_conf.h \

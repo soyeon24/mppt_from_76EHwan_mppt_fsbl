@@ -1,4 +1,4 @@
 ../../../Appli/Core/Inc/partition_stm32n657xx.h:686:22:TZ_SAU_Setup	1
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/system_stm32n6xx_s.c:176:6:SystemInit	1
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/system_stm32n6xx_s.c:260:6:SystemCoreClockUpdate	24
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/system_stm32n6xx_s.c:413:24:SECURE_SystemCoreClockUpdate	1
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/system_stm32n6xx_s.c:176:6:SystemInit	1
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/system_stm32n6xx_s.c:260:6:SystemCoreClockUpdate	24
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/system_stm32n6xx_s.c:413:24:SECURE_SystemCoreClockUpdate	1

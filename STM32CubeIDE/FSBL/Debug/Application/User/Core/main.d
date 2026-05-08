@@ -1,5 +1,5 @@
 Application/User/Core/main.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/FSBL/Core/Src/main.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/FSBL/Core/Src/main.c \
  ../../../FSBL/Core/Inc/main.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \
  ../../../FSBL/Core/Inc/stm32n6xx_hal_conf.h \

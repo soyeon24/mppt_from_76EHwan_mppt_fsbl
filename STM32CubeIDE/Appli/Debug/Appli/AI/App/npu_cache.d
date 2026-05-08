@@ -1,6 +1,6 @@
 Appli/AI/App/npu_cache.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_cache.c \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_cache.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_cache.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_cache.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \
  ../../../Appli/Core/Inc/stm32n6xx_hal_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_rcc.h \
@@ -32,7 +32,7 @@ Appli/AI/App/npu_cache.o: \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_uart.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_uart_ex.h \
  ../../../Middlewares/ST/AI/Npu/ll_aton_config.h
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_cache.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_cache.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h:
 ../../../Appli/Core/Inc/stm32n6xx_hal_conf.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_rcc.h:

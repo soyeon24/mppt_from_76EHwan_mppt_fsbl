@@ -60,59 +60,122 @@ static void SystemIsolation_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* USER CODE BEGIN 0 */
 
+static void LED_Test_Init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOG_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+
+    /* NUCLEO user LED는 active-low: SET = OFF */
+    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+}
+
+static void delay_loop(volatile uint32_t count)
+{
+    while (count--)
+    {
+        __NOP();
+    }
+}
+
+/* USER CODE END 0 */
 /* USER CODE END 0 */
 
 /**
   * @brief  The application entry point.
   * @retval int
   */
+//int main(void)
+//{
+//
+//  /* USER CODE BEGIN 1 */
+//
+//  /* USER CODE END 1 */
+//
+//  /* MPU Configuration--------------------------------------------------------*/
+//  MPU_Config();
+//
+//  /* MCU Configuration--------------------------------------------------------*/
+//  HAL_Init();
+//
+//  /* USER CODE BEGIN Init */
+//  LED_Test_Init();
+//
+//     while (1)
+//     {
+//         HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
+//         delay_loop(3000000);
+//     }
+//  /* USER CODE END Init */
+//
+//  /* USER CODE BEGIN SysInit */
+//
+//  /* USER CODE END SysInit */
+//
+//  /* Initialize all configured peripherals */
+//  MX_GPIO_Init();
+//  MX_CACHEAXI_Init();
+//  MX_LPUART1_UART_Init();
+//  SystemIsolation_Config();
+//  /* USER CODE BEGIN 2 */
+//
+//	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0, GPIO_PIN_SET);
+//	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8, GPIO_PIN_SET);
+//	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_SET);
+//
+//	STM32CubeAI_Studio_AI_Init();
+//  /* USER CODE END 2 */
+//
+//  /* Infinite loop */
+//  /* USER CODE BEGIN WHILE */
+//	while (1) {
+//		HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0, GPIO_PIN_RESET);
+//			HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8, GPIO_PIN_RESET);
+//			HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_RESET);
+//			HAL_Delay(10000);
+//		//STM32CubeAI_Studio_AI_Process();
+//    /* USER CODE END WHILE */
+//
+//    /* USER CODE BEGIN 3 */
+//	}
+//  /* USER CODE END 3 */
+//}
 int main(void)
 {
+    MPU_Config();
 
-  /* USER CODE BEGIN 1 */
+    HAL_Init();
 
-  /* USER CODE END 1 */
+    __HAL_RCC_GPIOG_CLK_ENABLE();
 
-  /* MPU Configuration--------------------------------------------------------*/
-  MPU_Config();
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
 
-  /* MCU Configuration--------------------------------------------------------*/
-  HAL_Init();
+    /* NUCLEO LED는 active-low: SET = OFF */
+    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
 
-  /* USER CODE BEGIN Init */
+    while (1)
+    {
+        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
 
-  /* USER CODE END Init */
-
-  /* USER CODE BEGIN SysInit */
-
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_CACHEAXI_Init();
-  MX_LPUART1_UART_Init();
-  SystemIsolation_Config();
-  /* USER CODE BEGIN 2 */
-
-	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_SET);
-
-	STM32CubeAI_Studio_AI_Init();
-  /* USER CODE END 2 */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-	while (1) {
-		STM32CubeAI_Studio_AI_Process();
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-	}
-  /* USER CODE END 3 */
+        for (volatile uint32_t i = 0; i < 3000000; i++)
+        {
+            __NOP();
+        }
+    }
 }
-
 /**
   * @brief CACHEAXI Initialization Function
   * @param None
@@ -251,70 +314,84 @@ void MX_LPUART1_UART_Init(void)
   * @param None
   * @retval None
   */
-static void MX_GPIO_Init(void)
-{
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
-  /* USER CODE BEGIN MX_GPIO_Init_1 */
+  static void MX_GPIO_Init(void)
+  {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    /* USER CODE BEGIN MX_GPIO_Init_1 */
 
-  /* USER CODE END MX_GPIO_Init_1 */
+    /* USER CODE END MX_GPIO_Init_1 */
 
-  /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOD_CLK_ENABLE();
-  __HAL_RCC_GPIOE_CLK_ENABLE();
-  __HAL_RCC_GPIOO_CLK_ENABLE();
-  __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPION_CLK_ENABLE();
+    /* GPIO Ports Clock Enable */
+    __HAL_RCC_GPIOD_CLK_ENABLE();
+    __HAL_RCC_GPIOE_CLK_ENABLE();
+    __HAL_RCC_GPIOO_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPION_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(PWR_EN_GPIO_Port, PWR_EN_Pin, GPIO_PIN_RESET);
+    /* 추가: LED가 연결된 GPIOG 클럭 enable */
+    __HAL_RCC_GPIOG_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(CAM_NRST_GPIO_Port, CAM_NRST_Pin, GPIO_PIN_RESET);
+    /*Configure GPIO pin Output Level */
+    HAL_GPIO_WritePin(PWR_EN_GPIO_Port, PWR_EN_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, UCPD1_ISENSE_Pin|UCPD_PWR_EN_Pin, GPIO_PIN_RESET);
+    /*Configure GPIO pin Output Level */
+    HAL_GPIO_WritePin(CAM_NRST_GPIO_Port, CAM_NRST_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(USB1_OCP_GPIO_Port, USB1_OCP_Pin, GPIO_PIN_RESET);
+    /*Configure GPIO pin Output Level */
+    HAL_GPIO_WritePin(GPIOA, UCPD1_ISENSE_Pin | UCPD_PWR_EN_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : PWR_EN_Pin */
-  GPIO_InitStruct.Pin = PWR_EN_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(PWR_EN_GPIO_Port, &GPIO_InitStruct);
+    /*Configure GPIO pin Output Level */
+    HAL_GPIO_WritePin(USB1_OCP_GPIO_Port, USB1_OCP_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : UCPD1_INT_Pin */
-  GPIO_InitStruct.Pin = UCPD1_INT_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(UCPD1_INT_GPIO_Port, &GPIO_InitStruct);
+    /* 추가: LED 초기값 OFF
+       NUCLEO LED는 active-low이므로 SET = OFF, RESET = ON */
+    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
 
-  /*Configure GPIO pin : CAM_NRST_Pin */
-  GPIO_InitStruct.Pin = CAM_NRST_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(CAM_NRST_GPIO_Port, &GPIO_InitStruct);
+    /*Configure GPIO pin : PWR_EN_Pin */
+    GPIO_InitStruct.Pin = PWR_EN_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(PWR_EN_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : UCPD1_ISENSE_Pin UCPD_PWR_EN_Pin */
-  GPIO_InitStruct.Pin = UCPD1_ISENSE_Pin|UCPD_PWR_EN_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+    /*Configure GPIO pin : UCPD1_INT_Pin */
+    GPIO_InitStruct.Pin = UCPD1_INT_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(UCPD1_INT_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : USB1_OCP_Pin */
-  GPIO_InitStruct.Pin = USB1_OCP_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(USB1_OCP_GPIO_Port, &GPIO_InitStruct);
+    /*Configure GPIO pin : CAM_NRST_Pin */
+    GPIO_InitStruct.Pin = CAM_NRST_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(CAM_NRST_GPIO_Port, &GPIO_InitStruct);
 
-  /* USER CODE BEGIN MX_GPIO_Init_2 */
+    /*Configure GPIO pins : UCPD1_ISENSE_Pin UCPD_PWR_EN_Pin */
+    GPIO_InitStruct.Pin = UCPD1_ISENSE_Pin | UCPD_PWR_EN_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /* USER CODE END MX_GPIO_Init_2 */
-}
+    /*Configure GPIO pin : USB1_OCP_Pin */
+    GPIO_InitStruct.Pin = USB1_OCP_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(USB1_OCP_GPIO_Port, &GPIO_InitStruct);
+
+    /* 추가: NUCLEO user LED pins PG0, PG8, PG10 */
+    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+
+    /* USER CODE BEGIN MX_GPIO_Init_2 */
+
+    /* USER CODE END MX_GPIO_Init_2 */
+  }
 
 /* USER CODE BEGIN 4 */
 

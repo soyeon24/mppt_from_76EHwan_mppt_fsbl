@@ -1,5 +1,5 @@
 Appli/AI/App/network.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/network.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/network.c \
  ../../../Middlewares/ST/AI/Npu/ll_aton_NN_interface.h \
  ../../../Middlewares/ST/AI/Npu/ll_aton_config.h \
  ../../../Middlewares/ST/AI/Npu/ll_aton_attributes.h \
@@ -54,7 +54,7 @@ Appli/AI/App/network.o: \
  ../../../Middlewares/ST/AI/Npu/ecloader.h \
  ../../../Middlewares/ST/AI/Npu/ec.h \
  ../../../Middlewares/ST/AI/Npu/ll_aton_cipher.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/network_ecblobs.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/network_ecblobs.h \
  ../../../Middlewares/ST/AI/Npu/ll_aton_caches_interface.h
 ../../../Middlewares/ST/AI/Npu/ll_aton_NN_interface.h:
 ../../../Middlewares/ST/AI/Npu/ll_aton_config.h:
@@ -110,5 +110,5 @@ Appli/AI/App/network.o: \
 ../../../Middlewares/ST/AI/Npu/ecloader.h:
 ../../../Middlewares/ST/AI/Npu/ec.h:
 ../../../Middlewares/ST/AI/Npu/ll_aton_cipher.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/network_ecblobs.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/network_ecblobs.h:
 ../../../Middlewares/ST/AI/Npu/ll_aton_caches_interface.h:

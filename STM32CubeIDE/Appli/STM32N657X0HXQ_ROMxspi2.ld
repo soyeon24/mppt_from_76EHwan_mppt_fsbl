@@ -43,10 +43,10 @@ _sstack = _estack - _Min_Stack_Size;
 /* Memories definition */
 MEMORY
 {
-	RAM (xrw)	: ORIGIN = 0x34000000, LENGTH = 0x100000
+	RAM (xrw)    : ORIGIN = 0x34000000, LENGTH = 0x100000
 	AXISRAM3_4_5_6 (xrw)	: ORIGIN = 0x34270000, LENGTH = 0x0
-	ROM (xrw)	: ORIGIN = 0x70100400, LENGTH = 0x6ffc00
-	EXTFLASH (rx)	: ORIGIN = 0x70180000, LENGTH = 0xe80000
+	ROM      (xrw) : ORIGIN = 0x90100400, LENGTH = 0x6ffc00
+EXTFLASH (rx)  : ORIGIN = 0x90180000, LENGTH = 0xe80000
 }
 
 /* Sections */

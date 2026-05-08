@@ -1,2 +1,2 @@
 Middlewares/ST/AI/Npu/ll_aton_reloc_callbacks.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Npu/ll_aton_reloc_callbacks.c
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Npu/ll_aton_reloc_callbacks.c

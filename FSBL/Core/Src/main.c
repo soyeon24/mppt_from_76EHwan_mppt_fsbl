@@ -113,10 +113,10 @@ int main(void) {
 	/* Infinite loop */
 	/* USER CODE BEGIN WHILE */
 	while (1) {
-		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0);
-		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_8);
-		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
-		HAL_Delay(100);
+//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0);
+//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_8);
+//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
+//		HAL_Delay(10);
 
 		/* USER CODE END WHILE */
 

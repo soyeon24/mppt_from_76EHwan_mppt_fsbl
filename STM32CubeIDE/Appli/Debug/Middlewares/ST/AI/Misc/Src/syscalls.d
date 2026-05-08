@@ -1,2 +1,2 @@
 Middlewares/ST/AI/Misc/Src/syscalls.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Misc/Src/syscalls.c
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Misc/Src/syscalls.c

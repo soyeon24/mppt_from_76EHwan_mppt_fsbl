@@ -1,5 +1,5 @@
 Middlewares/STM32_ExtMem_Manager/stm32_sfdp_data.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.c \
  ../../../FSBL/Core/Inc/stm32_extmem_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \
  ../../../FSBL/Core/Inc/stm32n6xx_hal_conf.h \
@@ -33,9 +33,9 @@ Middlewares/STM32_ExtMem_Manager/stm32_sfdp_data.o: \
  ../../../Middlewares/ST/STM32_ExtMem_Manager/sal/stm32_sal_xspi_type.h \
  ../../../Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_type.h \
  ../../../Middlewares/ST/STM32_ExtMem_Manager/boot/stm32_boot_xip.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_api.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/../sal/stm32_sal_xspi_api.h
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_api.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/../sal/stm32_sal_xspi_api.h
 ../../../FSBL/Core/Inc/stm32_extmem_conf.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h:
 ../../../FSBL/Core/Inc/stm32n6xx_hal_conf.h:
@@ -69,6 +69,6 @@ Middlewares/STM32_ExtMem_Manager/stm32_sfdp_data.o: \
 ../../../Middlewares/ST/STM32_ExtMem_Manager/sal/stm32_sal_xspi_type.h:
 ../../../Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_type.h:
 ../../../Middlewares/ST/STM32_ExtMem_Manager/boot/stm32_boot_xip.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_api.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/../sal/stm32_sal_xspi_api.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_driver_api.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/stm32_sfdp_data.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/nor_sfdp/../sal/stm32_sal_xspi_api.h:

@@ -1,5 +1,5 @@
 Middlewares/ST/AI/Misc/Src/aiTestHelper.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/AI/Misc/Src/aiTestHelper.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/AI/Misc/Src/aiTestHelper.c \
  ../../../Middlewares/ST/AI/Misc/Inc/aiTestHelper.h \
  ../../../Middlewares/ST/AI/Inc/ai_platform.h \
  ../../../Middlewares/ST/AI/Misc/Inc/aiTestUtility.h \

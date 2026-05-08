@@ -1,5 +1,5 @@
 Middlewares/STM32_ExtMem_Manager/stm32_psram_driver.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Middlewares/ST/STM32_ExtMem_Manager/psram/stm32_psram_driver.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Middlewares/ST/STM32_ExtMem_Manager/psram/stm32_psram_driver.c \
  ../../../Middlewares/ST/STM32_ExtMem_Manager/stm32_extmem.h \
  ../../../FSBL/Core/Inc/stm32_extmem_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \

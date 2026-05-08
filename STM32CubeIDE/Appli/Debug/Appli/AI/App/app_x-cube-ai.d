@@ -1,6 +1,6 @@
 Appli/AI/App/app_x-cube-ai.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_x-cube-ai.c \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_x-cube-ai.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/app_x-cube-ai.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/app_x-cube-ai.h \
  ../../../Middlewares/ST/AI/Inc/stai.h \
  ../../../Middlewares/ST/AI/Inc/ai_datatypes_defines.h \
  ../../../Middlewares/ST/AI/Inc/ai_platform.h \
@@ -50,13 +50,13 @@ Appli/AI/App/app_x-cube-ai.o: \
  ../../../Middlewares/ST/AI/Npu/ll_aton_rcompat.h \
  ../../../Middlewares/ST/AI/Npu/mcu_cache.h \
  ../../../Appli/AI/App/npu_cache.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/network.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/bsp_ai.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/network.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/bsp_ai.h \
  ../../../Appli/Core/Inc/main.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_init.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_config.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_cache.h
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_x-cube-ai.h:
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_init.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/app_config.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_cache.h
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/app_x-cube-ai.h:
 ../../../Middlewares/ST/AI/Inc/stai.h:
 ../../../Middlewares/ST/AI/Inc/ai_datatypes_defines.h:
 ../../../Middlewares/ST/AI/Inc/ai_platform.h:
@@ -106,9 +106,9 @@ C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_x-cube-ai.h:
 ../../../Middlewares/ST/AI/Npu/ll_aton_rcompat.h:
 ../../../Middlewares/ST/AI/Npu/mcu_cache.h:
 ../../../Appli/AI/App/npu_cache.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/network.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/bsp_ai.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/network.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/bsp_ai.h:
 ../../../Appli/Core/Inc/main.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_init.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/app_config.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/AI/App/npu_cache.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_init.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/app_config.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/AI/App/npu_cache.h:

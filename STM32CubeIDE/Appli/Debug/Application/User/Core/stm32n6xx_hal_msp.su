@@ -3,8 +3,8 @@
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:1891:22:LL_AHB5_GRP1_DisableClock	16	static
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:3251:22:LL_APB4_GRP1_EnableClock	24	static
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:3319:22:LL_APB4_GRP1_DisableClock	16	static
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/stm32n6xx_hal_msp.c:63:6:HAL_MspInit	8	static
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/stm32n6xx_hal_msp.c:89:6:HAL_CACHEAXI_MspInit	16	static
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/stm32n6xx_hal_msp.c:112:6:HAL_CACHEAXI_MspDeInit	16	static
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/stm32n6xx_hal_msp.c:134:6:HAL_UART_MspInit	440	static
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Appli/Core/Src/stm32n6xx_hal_msp.c:191:6:HAL_UART_MspDeInit	16	static
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/stm32n6xx_hal_msp.c:63:6:HAL_MspInit	8	static
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/stm32n6xx_hal_msp.c:89:6:HAL_CACHEAXI_MspInit	16	static
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/stm32n6xx_hal_msp.c:112:6:HAL_CACHEAXI_MspDeInit	16	static
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/stm32n6xx_hal_msp.c:134:6:HAL_UART_MspInit	440	static
+C:/school/2026_1/mppt0508/mppt_fsbl/Appli/Core/Src/stm32n6xx_hal_msp.c:191:6:HAL_UART_MspDeInit	16	static

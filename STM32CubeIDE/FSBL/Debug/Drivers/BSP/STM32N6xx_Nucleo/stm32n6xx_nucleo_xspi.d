@@ -1,7 +1,7 @@
 Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.o: \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.c \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_conf.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.c \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h \
  ../../../FSBL/Core/Inc/stm32n6xx_hal_conf.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_rcc.h \
@@ -29,11 +29,11 @@ Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.o: \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_pwr.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_pwr_ex.h \
  ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_xspi.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_errno.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g.h \
- C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g_conf.h
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_conf.h:
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_errno.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g.h \
+ C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g_conf.h
+C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_xspi.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_conf.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h:
 ../../../FSBL/Core/Inc/stm32n6xx_hal_conf.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_rcc.h:
@@ -61,6 +61,6 @@ C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/st
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_pwr.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_pwr_ex.h:
 ../../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_xspi.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_errno.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g.h:
-C:/Users/kth59/.stm32cubeaistudio/workspace/mppt/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g_conf.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/stm32n6xx_nucleo_errno.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g.h:
+C:/school/2026_1/mppt0508/mppt_fsbl/Drivers/BSP/STM32N6xx_Nucleo/../Components/mx25um51245g/mx25um51245g_conf.h:
