@@ -44,7 +44,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 
-XSPI_HandleTypeDef hxspi2;
+XSPI_HandleTypeDef hxspi1;
 
 /* USER CODE BEGIN PV */
 
@@ -53,7 +53,7 @@ XSPI_HandleTypeDef hxspi2;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_XSPI2_Init(void);
+static void MX_XSPI1_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -67,63 +67,291 @@ static void MX_XSPI2_Init(void);
  * @brief  The application entry point.
  * @retval int
  */
+//int main(void) {
+//
+//	/* USER CODE BEGIN 1 */
+//
+//	/* USER CODE END 1 */
+//
+//	/* MCU Configuration--------------------------------------------------------*/
+//	HAL_Init();
+//
+//	/* USER CODE BEGIN Init */
+//
+//	/* USER CODE END Init */
+//
+//	/* Configure the system clock */
+//	SystemClock_Config();
+//
+//	/* USER CODE BEGIN SysInit */
+//
+//	/* USER CODE END SysInit */
+//
+//	/* Initialize all configured peripherals */
+//	MX_GPIO_Init();
+//	MX_XSPI2_Init();
+//	MX_EXTMEM_MANAGER_Init();
+//	/* USER CODE BEGIN 2 */
+//	__HAL_RCC_AXISRAM2_MEM_CLK_ENABLE();
+//	__HAL_RCC_AXISRAM3_MEM_CLK_ENABLE();
+//	__HAL_RCC_AXISRAM4_MEM_CLK_ENABLE();
+//	__HAL_RCC_AXISRAM5_MEM_CLK_ENABLE();
+//	__HAL_RCC_AXISRAM6_MEM_CLK_ENABLE();
+//	BSP_XSPI_NOR_Init_t xspiInit;
+//	xspiInit.InterfaceMode = MX25UM51245G_OPI_MODE;
+//	xspiInit.TransferRate = MX25UM51245G_DTR_TRANSFER;
+//	BSP_XSPI_NOR_Init(0, &xspiInit);
+//	BSP_XSPI_NOR_EnableMemoryMappedMode(0);
+//	MODIFY_REG(XSPI2->CR, XSPI_CR_NOPREF, HAL_XSPI_AUTOMATIC_PREFETCH_DISABLE);
+//
+//	/* USER CODE END 2 */
+//
+//	/* Launch the application */
+//	if (BOOT_OK != BOOT_Application()) {
+//		Error_Handler();
+//	}
+//	/* Infinite loop */
+//	/* USER CODE BEGIN WHILE */
+//	while (1) {
+////		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0);
+////		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_8);
+////		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
+////		HAL_Delay(10);
+//
+//		/* USER CODE END WHILE */
+//
+//		/* USER CODE BEGIN 3 */
+//	}
+//	/* USER CODE END 3 */
+//}
+
+
+//int main(void) {
+//    /* 1. 최우선적으로 워치독 밥 주기 (직접 레지스터 접근) */
+//    // IWDG->KR = 0xAAAA (카운터 리로드 키)
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    HAL_Init();
+//    SystemClock_Config();
+//
+//    /* 2. 초기화 함수들 사이사이에 밥 주기 넣어주기 */
+//    MX_GPIO_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    MX_XSPI2_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    MX_EXTMEM_MANAGER_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    /* ... 나머지 코드 ... */
+//    if (BOOT_OK != BOOT_Application()) {
+//        Error_Handler();
+//    }
+//
+//    while (1) {
+//        // 여기는 도달하지 않아야 정상입니다 (Application으로 점프하므로)
+//        *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//    }
+//}
+
+
+//int main(void) {
+//
+//    /* 💡 워치독 타임아웃 방지 (하드웨어 리셋 방어용) */
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    /* MCU Configuration--------------------------------------------------------*/
+//    HAL_Init();
+//
+//    /* Configure the system clock */
+//    SystemClock_Config();
+//
+//    /* Initialize all configured peripherals */
+//    MX_GPIO_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    MX_XSPI1_Init(); // 💡 XSPI1 으로 초기화
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    MX_EXTMEM_MANAGER_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    /* USER CODE BEGIN 2 */
+//    __HAL_RCC_AXISRAM2_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM3_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM4_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM5_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM6_MEM_CLK_ENABLE();
+//
+//    BSP_XSPI_NOR_Init_t xspiInit;
+//    xspiInit.InterfaceMode = MX25UM51245G_OPI_MODE;
+//    xspiInit.TransferRate = MX25UM51245G_DTR_TRANSFER;
+//    BSP_XSPI_NOR_Init(0, &xspiInit);
+//    BSP_XSPI_NOR_EnableMemoryMappedMode(0);
+//
+//    /* 💡 XSPI2 -> XSPI1 레지스터 변경 */
+//    MODIFY_REG(XSPI1->CR, XSPI_CR_NOPREF, HAL_XSPI_AUTOMATIC_PREFETCH_DISABLE);
+//
+//    /* USER CODE END 2 */
+//
+//    /* Launch the application */
+//    if (BOOT_OK != BOOT_Application()) {
+//        Error_Handler();
+//    }
+//
+//    /* Infinite loop */
+//    while (1) {
+//        *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//    }
+//}
+
+//int main(void) {
+//
+//    /* 💡 워치독 타임아웃 방지 (하드웨어 리셋 방어용) */
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA;
+//
+//    /* MCU Configuration--------------------------------------------------------*/
+//    HAL_Init();
+//
+//    /* Configure the system clock */
+//    SystemClock_Config();
+//
+//    /* Initialize all configured peripherals */
+//    MX_GPIO_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    MX_XSPI1_Init(); // 💡 XSPI1 으로 초기화
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    MX_EXTMEM_MANAGER_Init();
+//    *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//
+//    /* USER CODE BEGIN 2 */
+//    __HAL_RCC_AXISRAM2_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM3_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM4_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM5_MEM_CLK_ENABLE();
+//    __HAL_RCC_AXISRAM6_MEM_CLK_ENABLE();
+//
+//    BSP_XSPI_NOR_Init_t xspiInit;
+//    xspiInit.InterfaceMode = MX25UM51245G_OPI_MODE;
+//    xspiInit.TransferRate = MX25UM51245G_DTR_TRANSFER;
+//    BSP_XSPI_NOR_Init(0, &xspiInit);
+//    BSP_XSPI_NOR_EnableMemoryMappedMode(0);
+//
+//    /* 💡 XSPI2 -> XSPI1 레지스터 변경 */
+//    MODIFY_REG(XSPI1->CR, XSPI_CR_NOPREF, HAL_XSPI_AUTOMATIC_PREFETCH_DISABLE);
+//
+//    /* USER CODE END 2 */
+//    /* Initialize all configured peripherals */
+//    /* Initialize all configured peripherals */
+//    /* Initialize all configured peripherals */
+//    /* Initialize all configured peripherals */
+//    /* Initialize all configured peripherals */
+//    /* Initialize all configured peripherals */
+//        MX_GPIO_Init();
+//
+//        /* 🚨 2개 동시 켜기 테스트: PG0과 PG8을 동시에 켜고 끕니다. */
+//        while (1) {
+//
+//            /* 1. LED 2개(PG0, PG8) 동시 켬 / 나머지(PG10) 끔 */
+//            *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8, GPIO_PIN_SET); // 2개 켬 (SET = ON)
+//            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_RESET);           // 1개 끔 (RESET = OFF)
+//
+//            for (volatile uint32_t i = 0; i < 50000000; i++); // 약 0.5초 대기
+//
+//            /* 2. 모든 LED 끔 */
+//            *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+//            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_RESET); // 3개 전부 끔
+//
+//            for (volatile uint32_t i = 0; i < 50000000; i++); // 약 0.5초 대기
+//
+//        }
+//
+//        MX_XSPI1_Init(); // <--- 여기까지 오지 않음
+////        MX_GPIO_Init();
+////        *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+////
+////        /* 🚨 증명 테스트: 에러 터지기 직전인 여기서 루프를 돌려버립니다! */
+////        while (1) {
+////            *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0, GPIO_PIN_SET);
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_RESET);
+////            HAL_Delay(500);
+////
+////            *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8, GPIO_PIN_SET);
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_10, GPIO_PIN_RESET);
+////            HAL_Delay(500);
+////
+////            *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_SET);
+////            HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8, GPIO_PIN_RESET);
+////            HAL_Delay(500);
+////        }
+////
+////        MX_XSPI1_Init(); // <--- 원래 여기서 뻗고 있었음!!
+//    /* 💡 어플리케이션으로 점프하는 기능은 잠시 꺼둡니다. (여기서 바로 LED를 켜기 위함) */
+//    // if (BOOT_OK != BOOT_Application()) {
+//    //     Error_Handler();
+//    // }
+//
+//    /* Infinite loop (LED가 500ms마다 하나씩 돌아가면서 켜집니다!) */
+////    while (1) {
+////
+////        /* 1. 첫 번째 LED (PG0) 켬 / 나머지 끔 */
+////        *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0, GPIO_PIN_SET);
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_RESET);
+////        HAL_Delay(500);
+////
+////        /* 2. 두 번째 LED (PG8) 켬 / 나머지 끔 */
+////        *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_8, GPIO_PIN_SET);
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_10, GPIO_PIN_RESET);
+////        HAL_Delay(500);
+////
+////        /* 3. 세 번째 LED (PG10) 켬 / 나머지 끔 */
+////        *((volatile uint32_t *)0x44011000) = 0xAAAA; // 워치독 밥주기
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_10, GPIO_PIN_SET);
+////        HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8, GPIO_PIN_RESET);
+////        HAL_Delay(500);
+////    }
+//}
+
+
 int main(void) {
 
-	/* USER CODE BEGIN 1 */
+    /* MCU Configuration--------------------------------------------------------*/
+    HAL_Init();
 
-	/* USER CODE END 1 */
+    /* Configure the system clock */
+    SystemClock_Config();
 
-	/* MCU Configuration--------------------------------------------------------*/
-	HAL_Init();
+    /* Initialize all configured peripherals */
+    MX_GPIO_Init();
 
-	/* USER CODE BEGIN Init */
+    /* 🚨 사약 코드 모두 제거! 가장 순수한 토글(깜빡임) 루프 */
+    while (1) {
 
-	/* USER CODE END Init */
+        /* 1. 첫 번째 LED(PG0) 상태 뒤집기 (켜져있으면 끄고, 꺼져있으면 켬) */
+        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0);
+        for (volatile uint32_t i = 0; i < 20000000; i++); // 딜레이
 
-	/* Configure the system clock */
-	SystemClock_Config();
+        /* 2. 두 번째 LED(PG8) 상태 뒤집기 */
+        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_8);
+        for (volatile uint32_t i = 0; i < 20000000; i++); // 딜레이
 
-	/* USER CODE BEGIN SysInit */
+        /* 3. 세 번째 LED(PG10) 상태 뒤집기 */
+        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
+        for (volatile uint32_t i = 0; i < 20000000; i++); // 딜레이
 
-	/* USER CODE END SysInit */
-
-	/* Initialize all configured peripherals */
-	MX_GPIO_Init();
-	MX_XSPI2_Init();
-	MX_EXTMEM_MANAGER_Init();
-	/* USER CODE BEGIN 2 */
-	__HAL_RCC_AXISRAM2_MEM_CLK_ENABLE();
-	__HAL_RCC_AXISRAM3_MEM_CLK_ENABLE();
-	__HAL_RCC_AXISRAM4_MEM_CLK_ENABLE();
-	__HAL_RCC_AXISRAM5_MEM_CLK_ENABLE();
-	__HAL_RCC_AXISRAM6_MEM_CLK_ENABLE();
-	BSP_XSPI_NOR_Init_t xspiInit;
-	xspiInit.InterfaceMode = MX25UM51245G_OPI_MODE;
-	xspiInit.TransferRate = MX25UM51245G_DTR_TRANSFER;
-	BSP_XSPI_NOR_Init(0, &xspiInit);
-	BSP_XSPI_NOR_EnableMemoryMappedMode(0);
-	MODIFY_REG(XSPI2->CR, XSPI_CR_NOPREF, HAL_XSPI_AUTOMATIC_PREFETCH_DISABLE);
-
-	/* USER CODE END 2 */
-
-	/* Launch the application */
-	if (BOOT_OK != BOOT_Application()) {
-		Error_Handler();
-	}
-	/* Infinite loop */
-	/* USER CODE BEGIN WHILE */
-	while (1) {
-//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0);
-//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_8);
-//		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
-//		HAL_Delay(10);
-
-		/* USER CODE END WHILE */
-
-		/* USER CODE BEGIN 3 */
-	}
-	/* USER CODE END 3 */
+    }
 }
+
+
 /* USER CODE BEGIN CLK 1 */
 /* USER CODE END CLK 1 */
 
@@ -227,54 +455,88 @@ void SystemClock_Config(void) {
 	}
 }
 
+static void MX_XSPI1_Init(void) {
+    /* 💡 함수 내용 전체를 XSPI1 에 맞게 수정했습니다. */
+    XSPIM_CfgTypeDef sXspiManagerCfg = { 0 };
+
+    hxspi1.Instance = XSPI1;
+    hxspi1.Init.FifoThresholdByte = 4;
+    hxspi1.Init.MemoryMode = HAL_XSPI_SINGLE_MEM;
+    hxspi1.Init.MemoryType = HAL_XSPI_MEMTYPE_MICRON;
+    hxspi1.Init.MemorySize = HAL_XSPI_SIZE_1GB;
+    hxspi1.Init.ChipSelectHighTimeCycle = 1;
+    hxspi1.Init.FreeRunningClock = HAL_XSPI_FREERUNCLK_DISABLE;
+    hxspi1.Init.ClockMode = HAL_XSPI_CLOCK_MODE_0;
+    hxspi1.Init.WrapSize = HAL_XSPI_WRAP_NOT_SUPPORTED;
+    hxspi1.Init.ClockPrescaler = 0;
+    hxspi1.Init.SampleShifting = HAL_XSPI_SAMPLE_SHIFT_NONE;
+    hxspi1.Init.DelayHoldQuarterCycle = HAL_XSPI_DHQC_ENABLE;
+    hxspi1.Init.ChipSelectBoundary = HAL_XSPI_BONDARYOF_NONE;
+    hxspi1.Init.MaxTran = 0;
+    hxspi1.Init.Refresh = 0;
+    hxspi1.Init.MemorySelect = HAL_XSPI_CSSEL_NCS1;
+
+    if (HAL_XSPI_Init(&hxspi1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    sXspiManagerCfg.nCSOverride = HAL_XSPI_CSSEL_OVR_NCS1;
+    sXspiManagerCfg.IOPort = HAL_XSPIM_IOPORT_1; // 💡 IOPORT_2 -> IOPORT_1 변경
+    sXspiManagerCfg.Req2AckTime = 1;
+
+    if (HAL_XSPIM_Config(&hxspi1, &sXspiManagerCfg, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
 /**
  * @brief XSPI2 Initialization Function
  * @param None
  * @retval None
  */
-static void MX_XSPI2_Init(void) {
-
-	/* USER CODE BEGIN XSPI2_Init 0 */
-
-	/* USER CODE END XSPI2_Init 0 */
-
-	XSPIM_CfgTypeDef sXspiManagerCfg = { 0 };
-
-	/* USER CODE BEGIN XSPI2_Init 1 */
-
-	/* USER CODE END XSPI2_Init 1 */
-	/* XSPI2 parameter configuration*/
-	hxspi2.Instance = XSPI2;
-	hxspi2.Init.FifoThresholdByte = 4;
-	hxspi2.Init.MemoryMode = HAL_XSPI_SINGLE_MEM;
-	hxspi2.Init.MemoryType = HAL_XSPI_MEMTYPE_MICRON;
-	hxspi2.Init.MemorySize = HAL_XSPI_SIZE_1GB;
-	hxspi2.Init.ChipSelectHighTimeCycle = 1;
-	hxspi2.Init.FreeRunningClock = HAL_XSPI_FREERUNCLK_DISABLE;
-	hxspi2.Init.ClockMode = HAL_XSPI_CLOCK_MODE_0;
-	hxspi2.Init.WrapSize = HAL_XSPI_WRAP_NOT_SUPPORTED;
-	hxspi2.Init.ClockPrescaler = 0;
-	hxspi2.Init.SampleShifting = HAL_XSPI_SAMPLE_SHIFT_NONE;
-	hxspi2.Init.DelayHoldQuarterCycle = HAL_XSPI_DHQC_ENABLE;
-	hxspi2.Init.ChipSelectBoundary = HAL_XSPI_BONDARYOF_NONE;
-	hxspi2.Init.MaxTran = 0;
-	hxspi2.Init.Refresh = 0;
-	hxspi2.Init.MemorySelect = HAL_XSPI_CSSEL_NCS1;
-	if (HAL_XSPI_Init(&hxspi2) != HAL_OK) {
-		Error_Handler();
-	}
-	sXspiManagerCfg.nCSOverride = HAL_XSPI_CSSEL_OVR_NCS1;
-	sXspiManagerCfg.IOPort = HAL_XSPIM_IOPORT_2;
-	sXspiManagerCfg.Req2AckTime = 1;
-	if (HAL_XSPIM_Config(&hxspi2, &sXspiManagerCfg,
-			HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK) {
-		Error_Handler();
-	}
-	/* USER CODE BEGIN XSPI2_Init 2 */
-
-	/* USER CODE END XSPI2_Init 2 */
-
-}
+//static void MX_XSPI2_Init(void) {
+//
+//	/* USER CODE BEGIN XSPI2_Init 0 */
+//
+//	/* USER CODE END XSPI2_Init 0 */
+//
+//	XSPIM_CfgTypeDef sXspiManagerCfg = { 0 };
+//
+//	/* USER CODE BEGIN XSPI2_Init 1 */
+//
+//	/* USER CODE END XSPI2_Init 1 */
+//	/* XSPI2 parameter configuration*/
+//	hxspi2.Instance = XSPI2;
+//	hxspi2.Init.FifoThresholdByte = 4;
+//	hxspi2.Init.MemoryMode = HAL_XSPI_SINGLE_MEM;
+//	hxspi2.Init.MemoryType = HAL_XSPI_MEMTYPE_MICRON;
+//	hxspi2.Init.MemorySize = HAL_XSPI_SIZE_1GB;
+//	hxspi2.Init.ChipSelectHighTimeCycle = 1;
+//	hxspi2.Init.FreeRunningClock = HAL_XSPI_FREERUNCLK_DISABLE;
+//	hxspi2.Init.ClockMode = HAL_XSPI_CLOCK_MODE_0;
+//	hxspi2.Init.WrapSize = HAL_XSPI_WRAP_NOT_SUPPORTED;
+//	hxspi2.Init.ClockPrescaler = 0;
+//	hxspi2.Init.SampleShifting = HAL_XSPI_SAMPLE_SHIFT_NONE;
+//	hxspi2.Init.DelayHoldQuarterCycle = HAL_XSPI_DHQC_ENABLE;
+//	hxspi2.Init.ChipSelectBoundary = HAL_XSPI_BONDARYOF_NONE;
+//	hxspi2.Init.MaxTran = 0;
+//	hxspi2.Init.Refresh = 0;
+//	hxspi2.Init.MemorySelect = HAL_XSPI_CSSEL_NCS1;
+//	if (HAL_XSPI_Init(&hxspi2) != HAL_OK) {
+//		Error_Handler();
+//	}
+//	sXspiManagerCfg.nCSOverride = HAL_XSPI_CSSEL_OVR_NCS1;
+//	sXspiManagerCfg.IOPort = HAL_XSPIM_IOPORT_2;
+//	sXspiManagerCfg.Req2AckTime = 1;
+//	if (HAL_XSPIM_Config(&hxspi2, &sXspiManagerCfg,
+//			HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK) {
+//		Error_Handler();
+//	}
+//	/* USER CODE BEGIN XSPI2_Init 2 */
+//
+//	/* USER CODE END XSPI2_Init 2 */
+//
+//}
 
 /**
  * @brief GPIO Initialization Function

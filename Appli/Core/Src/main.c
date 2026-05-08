@@ -22,6 +22,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_x-cube-ai.h"
+
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -93,6 +95,36 @@ static void delay_loop(volatile uint32_t count)
   * @brief  The application entry point.
   * @retval int
   */
+
+int main(void)
+{
+  /* 1. 기본 설정 */
+  SCB->VTOR = 0x70000400UL;
+  MPU_Config();
+  SystemCoreClockUpdate();
+  HAL_Init();
+  __enable_irq();
+
+  /* 2. LED GPIO 활성화 */
+  __HAL_RCC_GPIOG_CLK_ENABLE();
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+
+
+  /* 3. 메인 무한 루프 */
+  while (1)
+  {
+      IWDG->KR = 0xAAAAUL; // 워치독 밥주기 (안 주면 500ms 뒤 리셋됨)
+
+      HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 ); // 상태 반전
+      HAL_Delay(100); // 100ms 딜레이
+  }
+}
+
 //int main(void)
 //{
 //
@@ -148,34 +180,173 @@ static void delay_loop(volatile uint32_t count)
 //	}
 //  /* USER CODE END 3 */
 //}
-int main(void)
-{
-    MPU_Config();
+//int main(void)
+//{
+//  /* USER CODE BEGIN 1 */
+//
+//  /* 1. Vector Table 주소 재배치 (FSBL이 점프하는 헤더 오프셋 고려) */
+//  SCB->VTOR = 0x90100400UL;
+//
+//  /* USER CODE END 1 */
+//
+//  /* MPU Configuration--------------------------------------------------------*/
+//  MPU_Config();
+//
+//  /* Update SystemCoreClock variable */
+//  SystemCoreClockUpdate();
+//
+//  /* MCU Configuration--------------------------------------------------------*/
+//  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+//  HAL_Init();
+//
+//  /* USER CODE BEGIN Init */
+//
+//  /* 2. 전역 인터럽트 활성화 (핵심 해결책 ⭐️)
+//   * FSBL에서 점프 전 인터럽트를 껐기 때문에 다시 켜주어야
+//   * SysTick이 동작하고 HAL_Delay가 멈추지 않습니다. */
+//  __enable_irq();
+//
+//  /* USER CODE END Init */
+//
+//  /* USER CODE BEGIN SysInit */
+//
+//  /* USER CODE END SysInit */
+//
+//  /* Initialize all configured peripherals */
+//  /* USER CODE BEGIN 2 */
+//
+//  /* NUCLEO User LED(PG0, PG8, PG10) 포트 클럭 활성화 */
+//  __HAL_RCC_GPIOG_CLK_ENABLE();
+//
+//  /* LED GPIO 핀 설정 */
+//  GPIO_InitTypeDef GPIO_InitStruct = {0};
+//  GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+//  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//  GPIO_InitStruct.Pull = GPIO_NOPULL;
+//  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//  HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+//
+//  /* 초기 LED 상태 설정: NUCLEO LED는 Active-Low이므로 SET = 끄기(OFF) */
+//  HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+//
+//  /* USER CODE END 2 */
+//
+//  /* Infinite loop */
+//  /* USER CODE BEGIN WHILE */
+//  while (1)
+//  {
+//    /* 3. 워치독(IWDG) 카운터 초기화 ("밥 주기")
+//     * HAL_Delay가 정상 작동하면 타임아웃 전에 이곳에 도달합니다. */
+//    IWDG->KR = 0xAAAAUL;
+//
+//    /* 4. LED 상태 토글 (켜기/끄기 반전) */
+//    HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
+//
+//    /* 5. 딜레이
+//     * 이제 50, 500, 1000 등 원하는 값을 넣으면 그에 맞춰 정상적으로 멈춥니다! */
+//    HAL_Delay(50);
+//
+//    /* USER CODE END WHILE */
+//
+//    /* USER CODE BEGIN 3 */
+//  }
+//  /* USER CODE END 3 */
+//}
+//int main(void)
+//{
+//    SCB->VTOR = 0x90100400UL;
+//
+//    MPU_Config();
+//    SystemCoreClockUpdate();
+//    HAL_Init();
+//
+//    IWDG_HandleTypeDef hiwdg;
+//    hiwdg.Instance = IWDG;      // ← IWDG1 → IWDG 로 수정
+//
+//    __HAL_RCC_GPIOG_CLK_ENABLE();
+//
+//    GPIO_InitTypeDef GPIO_InitStruct = {0};
+//    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+//    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//    GPIO_InitStruct.Pull = GPIO_NOPULL;
+//    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+//
+//    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+//
+//    while (1)
+//    {
+//        HAL_IWDG_Refresh(&hiwdg);  // ← IWDG feed
+//        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
+//        HAL_Delay(500);
+//    }
+//}
 
-    HAL_Init();
+//int main(void)
+//{
+//    SCB->VTOR = 0x90100400UL;
+//
+//    MPU_Config();
+//    SystemCoreClockUpdate();
+//    HAL_Init();
+//
+//    __HAL_RCC_GPIOG_CLK_ENABLE();
+//
+//    GPIO_InitTypeDef GPIO_InitStruct = {0};
+//    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+//    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//    GPIO_InitStruct.Pull = GPIO_NOPULL;
+//    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+//
+//    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+//
+//    while (1)
+//    {
+//        IWDG->KR = 0xAAAAUL;  // ← 직접 레지스터로 IWDG feed (헤더 불필요)
+//
+//        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
+//        HAL_Delay(50);
+//    }
+//}
 
-    __HAL_RCC_GPIOG_CLK_ENABLE();
 
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
 
-    /* NUCLEO LED는 active-low: SET = OFF */
-    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+//int main(void)
+//{
+//    MPU_Config();
+////    SystemCoreClockUpdate();
+//    HAL_Init();
+//
+//    __HAL_RCC_GPIOG_CLK_ENABLE();
+//
+//
+//
+//
+//    GPIO_InitTypeDef GPIO_InitStruct = {0};
+//    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10;
+//    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//    GPIO_InitStruct.Pull = GPIO_NOPULL;
+//    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//    HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+//
+//
+//
+//    /* NUCLEO LED는 active-low: SET = OFF */
+//    HAL_GPIO_WritePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10, GPIO_PIN_SET);
+//
+//    while (1)
+//    {
+//        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
+//
+//        for (volatile uint32_t i = 0; i < 30000000; i++)
+//        {
+//            __NOP();
+//        }
+//    }
+//}
 
-    while (1)
-    {
-        HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_0 | GPIO_PIN_8 | GPIO_PIN_10);
 
-        for (volatile uint32_t i = 0; i < 3000000; i++)
-        {
-            __NOP();
-        }
-    }
-}
 /**
   * @brief CACHEAXI Initialization Function
   * @param None

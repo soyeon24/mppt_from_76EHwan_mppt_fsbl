@@ -38,7 +38,7 @@
 
 /* Offset of the vector table from the start of the image */
 #ifndef EXTMEM_HEADER_OFFSET
-#define EXTMEM_HEADER_OFFSET 0
+#define EXTMEM_HEADER_OFFSET 400
 #endif /* EXTMEM_HEADER_OFFSET */
 
 /* Private macros ------------------------------------------------------------*/
